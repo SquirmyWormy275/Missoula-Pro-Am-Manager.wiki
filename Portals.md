@@ -144,3 +144,11 @@ Served from `/sw.js` (route in `app.py`, not `/static/sw.js`) for proper scope.
 - [[User Roles]] — Back-office role definitions
 - [[College Competition]] — School captain structure
 - [[Scoring and Standings]] — What the standings views show
+
+
+## Public handicap history (2.14.19)
+
+The public handicap-input API returns completed chopping events and completed
+result rows only. Provisional scores, positions, points and payouts remain out
+of that historical feed. Staff exports retain their complete operational data;
+this publication rule does not rewrite stored results.

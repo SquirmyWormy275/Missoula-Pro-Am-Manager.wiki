@@ -87,7 +87,7 @@ Semantic-ish:
 - **Minor** (V2.9 → V2.10) — new feature set
 - **Patch** (V2.9.0 → V2.9.1) — bug fix only, no schema changes
 
-Security update: **V2.14.18**. Verify `/health` reports the expected version and merge revision after Railway finishes deployment. See [[Security Maintenance]] for portal re-unlock, offline re-preparation, money permissions and immutable backup tools. This patch adds no schema migration.
+Security update: **V2.14.19**. Verify `/health` reports the expected version and merge revision after Railway finishes deployment. See [[Security Maintenance]] for tournament assignments, relay payout permissions and completed-only public handicap history. The earlier portal and offline rollout guidance still applies to devices upgrading from older releases. This patch adds no schema migration.
 
 Version lives in:
 

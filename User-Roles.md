@@ -96,3 +96,12 @@ Admin only. `/auth/users` — CRUD for user accounts, role assignment, password 
 ## Money and offline accounts
 
 Entry-fee changes require admin, judge or registrar. Payout configuration requires admin or judge; settlement toggles remain admin-only. Offline queues belong to the account that recorded the scores. Logging out retains those scores for that account and invalidates prepared pages. See [[Security Maintenance]] before preparing devices for an event.
+
+
+## Tournament assignments (2.14.19)
+
+A staff account assigned to a tournament can access management pages and actions
+only for that tournament, within its role. A null assignment remains global.
+The same boundary is checked before shadow requests are signed or sent. Existing
+assignments and roles are preserved. Relay payout editing, like other payout
+configuration, requires a judge or administrator; scorers may read the amounts.
