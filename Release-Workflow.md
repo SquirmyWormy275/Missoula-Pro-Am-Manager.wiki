@@ -50,30 +50,24 @@ For patch-level work (e.g., V2.9.0 → V2.9.1), see the `COMMIT PATCH` standing 
 - **Codex review** is the independent QA reviewer (per CLAUDE.md workflow framework)
 - Squash-merge by default
 
-Status as of 2026-04-21: **45 PRs merged.** No open PRs.
+Check the [repository pull requests](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/pulls) for current review and merge status.
 
 ---
 
 ## CI pipeline
 
-`.github/workflows/ci.yml` — three jobs:
+`.github/workflows/ci.yml` requires eight checks before a security release merges:
 
-### 1. `lint`
+- `lint` — repository static checks.
+- `test` — SQLite regressions and the installed STRATHMARK shadow contract rehearsal.
+- `unit-postgres` — PostgreSQL regressions, including migration repair and concurrent delivery.
+- `postgres-smoke` — fresh PostgreSQL migration and runtime smoke.
+- `migration-safety` — migration integrity checks.
+- `pip-audit` — declared dependency vulnerability audit.
+- `Synthetic PostgreSQL recovery core` — three recovery drills with disposable data in a loopback-only namespace.
+- `Immutable backup toolchain rehearsal` — pinned dump/encryption/restore tools against synthetic data.
 
-- `python -m py_compile` across the tree
-- `ruff check` with `pyproject.toml` config
-
-### 2. `test`
-
-- SQLite-backed pytest
-- `--ignore` list for known-broken files (tracked separately)
-- `-k "not (TestFetchStartMark)"` to skip STRATHMARK-Ollama-dependent tests
-
-### 3. `postgres-smoke`
-
-- PostgreSQL 15 service container
-- `flask db upgrade` against fresh PG
-- Runs `tests/test_postgres_runtime_smoke.py`
+The optional production tournament audit is a separately requested, read-only workflow on `main`; it is not part of the automatic eight checks. The [source workflow](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/blob/main/.github/workflows/ci.yml) defines the current commands and prerequisites.
 
 **Railway auto-deploys from `main` regardless of CI state.** Pre-merge tests are the gate. Don't merge a red PR.
 
