@@ -87,7 +87,7 @@ Semantic-ish:
 - **Minor** (V2.9 → V2.10) — new feature set
 - **Patch** (V2.9.0 → V2.9.1) — bug fix only, no schema changes
 
-Current: **V2.10.0** (as of 2026-04-21).
+Security update: **V2.14.17**. Verify `/health` reports the expected version and merge revision after Railway finishes deployment. See [[Security Maintenance]] for the portal re-unlock requirement; this patch adds no schema migration.
 
 Version lives in:
 

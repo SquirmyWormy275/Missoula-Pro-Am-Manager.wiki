@@ -19,7 +19,7 @@ Read-only tournament view for the public audience. Mobile-first with a desktop t
 - **Relay results** — Pro-Am Relay standings
 - **Kiosk mode** (`/portal/kiosk/<tid>`) — 4-panel rotating TV display; 15-second rotation; zero interaction required
 
-Live polling uses `/api/public/standings-poll/<tid>` — GET JSON, cache-aware, ETag-based.
+Live polling uses `/api/public/tournaments/<tid>/standings-poll` — GET JSON, cache-aware, ETag-based.
 
 ### Onboarding
 
@@ -36,10 +36,10 @@ Individual athlete self-service. PIN-gated.
 ### Access flow
 
 1. Competitor types their name into the search field on `/portal/competitor/<tid>/access`
-2. If matched, they're prompted for a 4-digit PIN
-3. First-time: they set the PIN (hashed into `portal_pin_hash` on their competitor record)
-4. Subsequent visits: PIN verifies them through
-5. Session-stored auth keyed per `(tournament, competitor_type, competitor_id)`
+2. An administrator verifies the person in person and uses **Manage Users → Provision competitor or school PIN** to issue an eight-digit PIN.
+3. The competitor enters that PIN to unlock their profile. Public pages cannot create a PIN.
+4. Existing PINs remain valid; existing portal sessions must unlock once after the 2.14.17 deployment.
+5. Replacing the PIN revokes earlier portal sessions. The stored credential remains hashed.
 
 ### Dashboard (`/portal/competitor/<tid>/<type>/<id>/my-results`)
 
@@ -65,9 +65,9 @@ One PIN-protected account per school per tournament. **One login covers all team
 
 1. Captain visits `/school-access`
 2. Types their school name (fuzzy-matched against existing teams)
-3. First-time: `/school/claim` sets a PIN
-4. Subsequent visits: PIN verifies
-5. Session-stored auth keyed as `'school_portal_auth[{tid}:school:{school_name.lower()}]'`
+3. An administrator verifies the captain's identity and authority, then issues the school PIN from **Manage Users → Provision competitor or school PIN**.
+4. The public claim page verifies the issued PIN; it cannot create an account.
+5. Replacement revokes prior sessions. Existing stored PINs continue to work after deployment.
 
 ### Dashboard (`/school/dashboard`)
 
@@ -138,6 +138,7 @@ Served from `/sw.js` (route in `app.py`, not `/static/sw.js`) for proper scope.
 
 ## Related pages
 
+- [[Security Maintenance]] — PIN issuance, reset, throttling and rollout
 - [[User Roles]] — Back-office role definitions
 - [[College Competition]] — School captain structure
 - [[Scoring and Standings]] — What the standings views show

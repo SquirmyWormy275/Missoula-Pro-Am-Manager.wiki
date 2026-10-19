@@ -51,6 +51,7 @@ It handles the full operational lifecycle of the tournament:
 - [[Gear Sharing]] — Domain rules, parse/review workflow, heat-conflict auto-fix
 - [[Virtual Woodboss]] — Material planning, wood presets, Pro-Am relay blocks
 - [[User Roles]] — The seven roles and what each can do
+- [[Security Maintenance]] — Administrator setup, portal PINs, resource limits and rollout
 - [[Portals]] — Spectator, competitor, school captain, in-app guide
 - [[STRATHMARK Integration]] — Handicap marks and AI predictions
 

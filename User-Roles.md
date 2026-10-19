@@ -8,7 +8,7 @@ The application uses **Flask-Login** with 7 defined roles. Role-based access is 
 
 | Role | Typical user | Management access | Portal access |
 |---|---|---|---|
-| `admin` | Tournament director | **Full** — including audit log, user management, bootstrap | All portals |
+| `admin` | Tournament director | **Full** — including audit log, user management and portal PIN issuance | All portals |
 | `judge` | Head judge, event judges | **Full** management (same as admin minus user CRUD and audit) | All portals |
 | `scorer` | Scoring stand operators | Score entry only | Competitor portal |
 | `registrar` | Registration desk | Registration + team/competitor CRUD | — |
@@ -22,9 +22,9 @@ The `is_judge` property on `User` returns `True` for `admin` or `judge`.
 
 ## Bootstrap flow
 
-The first user is created via `POST /auth/bootstrap`. Once any user exists in the DB, that endpoint **locks itself** — subsequent bootstrap attempts return an error. This prevents a rogue user from taking over a production tournament.
+The first administrator is created from the trusted server console with `flask auth create-admin` after `flask db upgrade`. The command requires an empty user table. HTTP bootstrap cannot create accounts. Existing installations retain their administrator credentials.
 
-Never remove the bootstrap lock.
+See [[Security Maintenance]] for setup, portal PIN issuance and the active-account checks.
 
 ---
 
@@ -57,8 +57,7 @@ Always accessible without login:
 - Static files
 - `main.index` (landing page)
 - `main.set_language` (i18n toggle)
-- All `auth.*` routes
-- All `portal.*` routes
+- Authentication and portal entry pages; protected auth/portal actions enforce their own role or PIN checks
 - `/sw.js` service worker
 
 ---
@@ -85,7 +84,7 @@ Design review (V2.6.0) refined this with staggered card-enter animations, 44px m
 
 ## User management
 
-Admin only. `/auth/users` — CRUD for user accounts, role assignment, password reset. School captain accounts are managed separately via `/portal/school-access`.
+Admin only. `/auth/users` — CRUD for user accounts, role assignment, password reset. Use **Provision competitor or school PIN** for the selected tournament after verifying identity and authority. Public school/competitor routes only verify PINs. Team validation overrides require a judge or administrator and an audited reason; registrars cannot apply or remove them.
 
 ---
 

@@ -17,6 +17,9 @@ pip install -r requirements.txt
 # Initialize DB (creates instance/proam.db in dev)
 flask db upgrade
 
+# Create the first administrator on the trusted server console
+flask auth create-admin
+
 # Run
 python app.py
 ```
@@ -33,12 +36,9 @@ python Missoula-Pro-Am-Manager/app.py
 
 ## First-run bootstrap
 
-On first boot with an empty database:
+For an empty database, run `flask auth create-admin` on the trusted server console after `flask db upgrade`. Enter a username and a password of at least twelve characters at the prompts. The command refuses to create another initial administrator once any user exists.
 
-1. Navigate to `http://localhost:5000`
-2. The landing page redirects to `/auth/bootstrap`
-3. Create the first admin user (username + password)
-4. **The bootstrap route locks itself** after this — never removable
+HTTP `/auth/bootstrap` cannot create accounts. Existing installations keep their administrator credentials; do not rerun setup. See [[Security Maintenance]] for the deployment and portal access notes.
 
 Log in with the admin credentials. You're now at the dashboard.
 
