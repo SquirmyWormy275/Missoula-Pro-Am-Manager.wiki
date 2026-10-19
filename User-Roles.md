@@ -1,6 +1,6 @@
 # User Roles
 
-The application uses **Flask-Login** with 7 defined roles. Role-based access is enforced via the `require_judge_for_management_routes` before_request hook in `app.py` — management blueprints (the "back office") are gated to `is_judge` (admin or judge roles); auth and portal routes are public.
+The application uses **Flask-Login** with 7 defined roles. Role-based access is enforced via the `require_judge_for_management_routes` before_request hook in `app.py` — management blueprints use explicit role capabilities; sensitive money changes have additional checks. Auth and portal entry routes remain public and enforce their own credential checks.
 
 ---
 
@@ -9,9 +9,9 @@ The application uses **Flask-Login** with 7 defined roles. Role-based access is 
 | Role | Typical user | Management access | Portal access |
 |---|---|---|---|
 | `admin` | Tournament director | **Full** — including audit log, user management and portal PIN issuance | All portals |
-| `judge` | Head judge, event judges | **Full** management (same as admin minus user CRUD and audit) | All portals |
-| `scorer` | Scoring stand operators | Score entry only | Competitor portal |
-| `registrar` | Registration desk | Registration + team/competitor CRUD | — |
+| `judge` | Head judge, event judges | Registration, scheduling, scoring, reports, fee handling and payout configuration; administrator-only controls stay restricted | PIN-protected personal portals |
+| `scorer` | Scoring stand operators | Score entry, scheduling and reports; no fee or payout changes | PIN-protected personal portals |
+| `registrar` | Registration desk | Registration, team/competitor CRUD, entry fees and payment tracking | PIN-protected personal portals |
 | `competitor` | Registered athlete | None | Competitor portal (their own data) |
 | `spectator` | Public audience | None | Spectator portal (read-only standings) |
 | `viewer` | Press, sponsors | None | Read-only spectator portal |
@@ -28,7 +28,7 @@ See [[Security Maintenance]] for setup, portal PIN issuance and the active-accou
 
 ---
 
-## Management blueprints (require `is_judge`)
+## Management blueprints (role capabilities)
 
 Listed in the `MANAGEMENT_BLUEPRINTS` set in `app.py`. The `require_judge_for_management_routes` before_request hook redirects unauthenticated requests to `/auth/login?next=...`.
 
@@ -92,3 +92,7 @@ Admin only. `/auth/users` — CRUD for user accounts, role assignment, password 
 
 - [[Portals]] — Competitor, spectator, and school captain views
 - [[Architecture]] — Flask-Login integration and the request hook
+
+## Money and offline accounts
+
+Entry-fee changes require admin, judge or registrar. Payout configuration requires admin or judge; settlement toggles remain admin-only. Offline queues belong to the account that recorded the scores. Logging out retains those scores for that account and invalidates prepared pages. See [[Security Maintenance]] before preparing devices for an event.

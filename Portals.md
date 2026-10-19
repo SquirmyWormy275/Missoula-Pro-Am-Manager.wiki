@@ -38,7 +38,7 @@ Individual athlete self-service. PIN-gated.
 1. Competitor types their name into the search field on `/portal/competitor/<tid>/access`
 2. An administrator verifies the person in person and uses **Manage Users → Provision competitor or school PIN** to issue an eight-digit PIN.
 3. The competitor enters that PIN to unlock their profile. Public pages cannot create a PIN.
-4. Existing PINs remain valid; existing portal sessions must unlock once after the 2.14.17 deployment.
+4. Existing PINs remain valid. Older Boolean personal-results sessions must unlock once after 2.14.18; replacing a PIN revokes sessions across both personal portal entry paths.
 5. Replacing the PIN revokes earlier portal sessions. The stored credential remains hashed.
 
 ### Dashboard (`/portal/competitor/<tid>/<type>/<id>/my-results`)
@@ -127,10 +127,12 @@ Spectators, pro competitors, and school captains see a role-specific onboarding 
 
 Service worker (`static/sw.js`) + offline queue UI (`static/offline_queue.js`):
 
-- Static assets cached for offline rendering
-- Score-entry forms write to IndexedDB when offline
-- Background Sync replays queued writes when connection returns
-- Offline banner informs the user; manual replay button available
+- Prepare pages online for the account and tournament before going offline.
+- New scores use the shared local queue; original issuer and schedule bindings remain required for replay.
+- Logout/account changes retire prepared HTML and hide other accounts' pending scores.
+- Pending scores remain on the device for their original account. Sign back in as that account to sync or export them; never clear site data before reconciliation.
+- The older IndexedDB queue can be reconciled only for its bound account; unbound entries remain for manual recovery.
+- After 2.14.18, prepare offline pages again while online. Existing queued scores are retained.
 
 Served from `/sw.js` (route in `app.py`, not `/static/sw.js`) for proper scope.
 
