@@ -1,6 +1,6 @@
 # Architecture
 
-How the Missoula Pro-Am Manager is put together. For the full design rulebook see [CLAUDE.md](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/blob/main/CLAUDE.md); for flight-specific algorithm details see [FlightLogic.md](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/blob/main/FlightLogic.md).
+How the Missoula Pro-Am Manager is put together. For the full design rulebook see [CLAUDE.md](https://github.com/akaper275/Missoula-Pro-Am-Manager/blob/main/CLAUDE.md); for flight-specific algorithm details see [FlightLogic.md](https://github.com/akaper275/Missoula-Pro-Am-Manager/blob/main/FlightLogic.md).
 
 ---
 

@@ -157,4 +157,4 @@ workbooks, literal spreadsheet cells, TLS failure, backup options and bounded
 job admission. Existing import, export, email, authorization and job tests cover
 ordinary flows. No production data is used.
 
-Source: [Security controls and rollout](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/blob/main/docs/SECURITY_CONTROLS.md).
+Source: [Security controls and rollout](https://github.com/akaper275/Missoula-Pro-Am-Manager/blob/main/docs/SECURITY_CONTROLS.md).

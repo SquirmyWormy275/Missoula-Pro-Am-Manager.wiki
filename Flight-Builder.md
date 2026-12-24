@@ -1,6 +1,6 @@
 # Flight Builder
 
-Deep-dive on the pro Saturday flight scheduling algorithm. For the higher-level summary see [[Heats and Flights]]. Source of truth: [`FlightLogic.md`](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/blob/main/FlightLogic.md).
+Deep-dive on the pro Saturday flight scheduling algorithm. For the higher-level summary see [[Heats and Flights]]. Source of truth: [`FlightLogic.md`](https://github.com/akaper275/Missoula-Pro-Am-Manager/blob/main/FlightLogic.md).
 
 Implementation: `services/flight_builder.py` → `FlightBuilder` class + helper functions.
 

@@ -2,7 +2,7 @@
 
 Incomplete features and tech debt. Tracked here so they don't get lost and so judges using the software know what to expect.
 
-For completed features see [[Architecture]] and the [CHANGELOG](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/blob/main/DEVELOPMENT.md) in the repo.
+For completed features see [[Architecture]] and the [CHANGELOG](https://github.com/akaper275/Missoula-Pro-Am-Manager/blob/main/DEVELOPMENT.md) in the repo.
 
 ---
 
@@ -95,7 +95,7 @@ From `docs/WOODBOSS_AUDIT.md`.
 
 ## Resolved / completed since V2.0.0
 
-For the full list see [DEVELOPMENT.md](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/blob/main/DEVELOPMENT.md). High-impact completions:
+For the full list see [DEVELOPMENT.md](https://github.com/akaper275/Missoula-Pro-Am-Manager/blob/main/DEVELOPMENT.md). High-impact completions:
 
 - **V2.0.0** — 20 quality improvements batch
 - **V2.1.0** — STRATHMARK Phase 1 (Championship/Handicap flag)

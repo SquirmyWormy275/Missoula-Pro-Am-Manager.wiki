@@ -1,6 +1,6 @@
 # Heats and Flights
 
-The core scheduling primitives. Heats are runs of an event on specific stands. Flights are ordered sequences of heats that structure the pro Saturday show. The authoritative source-of-truth for all logic is [`FlightLogic.md`](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/blob/main/FlightLogic.md) in the repo.
+The core scheduling primitives. Heats are runs of an event on specific stands. Flights are ordered sequences of heats that structure the pro Saturday show. The authoritative source-of-truth for all logic is [`FlightLogic.md`](https://github.com/akaper275/Missoula-Pro-Am-Manager/blob/main/FlightLogic.md) in the repo.
 
 ---
 

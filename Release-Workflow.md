@@ -50,7 +50,7 @@ For patch-level work (e.g., V2.9.0 → V2.9.1), see the `COMMIT PATCH` standing 
 - **Codex review** is the independent QA reviewer (per CLAUDE.md workflow framework)
 - Squash-merge by default
 
-Check the [repository pull requests](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/pulls) for current review and merge status.
+Check the [repository pull requests](https://github.com/akaper275/Missoula-Pro-Am-Manager/pulls) for current review and merge status.
 
 ---
 
@@ -67,7 +67,7 @@ Check the [repository pull requests](https://github.com/SquirmyWormy275/Missoula
 - `Synthetic PostgreSQL recovery core` — three recovery drills with disposable data in a loopback-only namespace.
 - `Immutable backup toolchain rehearsal` — pinned dump/encryption/restore tools against synthetic data.
 
-The optional production tournament audit is a separately requested, read-only workflow on `main`; it is not part of the automatic eight checks. The [source workflow](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/blob/main/.github/workflows/ci.yml) defines the current commands and prerequisites.
+The optional production tournament audit is a separately requested, read-only workflow on `main`; it is not part of the automatic eight checks. The [source workflow](https://github.com/akaper275/Missoula-Pro-Am-Manager/blob/main/.github/workflows/ci.yml) defines the current commands and prerequisites.
 
 **Railway auto-deploys from `main` regardless of CI state.** Pre-merge tests are the gate. Don't merge a red PR.
 

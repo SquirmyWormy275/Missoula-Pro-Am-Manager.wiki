@@ -1,6 +1,6 @@
 # Getting Started
 
-How to install, initialize, and run your first tournament. For the full operator user guide see [USER_GUIDE.md](https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager/blob/main/USER_GUIDE.md) in the repo.
+How to install, initialize, and run your first tournament. For the full operator user guide see [USER_GUIDE.md](https://github.com/akaper275/Missoula-Pro-Am-Manager/blob/main/USER_GUIDE.md) in the repo.
 
 ---
 
@@ -8,7 +8,7 @@ How to install, initialize, and run your first tournament. For the full operator
 
 ```bash
 # Clone
-git clone https://github.com/SquirmyWormy275/Missoula-Pro-Am-Manager.git
+git clone https://github.com/akaper275/Missoula-Pro-Am-Manager.git
 cd Missoula-Pro-Am-Manager
 
 # Install
